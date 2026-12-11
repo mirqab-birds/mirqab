@@ -14,7 +14,6 @@
   --rule:       rgba(27, 42, 33, .22);
   --rule-soft:  rgba(27, 42, 33, .12);
 
-  --serif: 'Aref Ruqaa', 'Times New Roman', serif;
   --sans:  'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
 
   --wide: 1180px;
@@ -71,9 +70,11 @@ a{ color: inherit; }
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-family: var(--serif);
-  font-size: 27px;
-  line-height: 1;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: .01em;
   color: var(--green);
   padding-bottom: 6px;
 }
@@ -154,20 +155,21 @@ a{ color: inherit; }
 }
 
 .masthead h1{
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(66px, 13vw, 152px);
-  line-height: .92;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(52px, 9.5vw, 104px);
+  line-height: 1.05;
   margin: 0 0 6px;
   letter-spacing: -.01em;
   color: var(--green);
 }
 
 .masthead .subtitle{
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 400;
-  font-size: clamp(19px, 2.4vw, 27px);
-  line-height: 1.6;
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 600;
+  line-height: 1.5;
   margin: 10px 0 22px;
   color: var(--ink);
   max-width: 30ch;
@@ -215,10 +217,10 @@ a{ color: inherit; }
 .stats div + div{ border-right: 1px solid var(--rule-soft); }
 .stats b{
   display: block;
-  font-family: var(--serif);
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1;
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--green);
 }
 .stats span{
@@ -239,20 +241,21 @@ a{ color: inherit; }
 .section:first-of-type{ border-top: 0; }
 
 .section-no{
-  font-family: var(--serif);
-  font-size: 46px;
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 600;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--clay);
+  color: var(--clay);
+  opacity: .85;
   padding-top: 4px;
   letter-spacing: .04em;
 }
 
 .section-head h2{
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.25;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.35;
   margin: 0 0 8px;
   color: var(--green);
 }
@@ -290,9 +293,9 @@ a{ color: inherit; }
 .bird:nth-child(4) figure{ transform: rotate(-.9deg); }
 
 .bird h3{
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(23px, 2.6vw, 30px);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 25px);
   margin: 0 0 2px;
   color: var(--green);
 }
@@ -332,14 +335,15 @@ a{ color: inherit; }
   padding-top: 16px;
 }
 .season .when{
-  font-family: var(--serif);
-  font-size: 22px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
   color: var(--clay);
   margin: 0 0 4px;
 }
 .season h3{
-  font-family: var(--serif);
-  font-size: clamp(21px, 2.4vw, 27px);
+  font-family: var(--sans);
+  font-size: clamp(19px, 2vw, 23px);
   margin: 0 0 10px;
   color: var(--green);
 }
@@ -390,14 +394,15 @@ a{ color: inherit; }
   left: 0;
   direction: ltr;
   unicode-bidi: isolate;
-  font-family: var(--serif);
-  font-size: 15px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
   color: var(--clay);
   letter-spacing: .06em;
 }
 .station h3{
-  font-family: var(--serif);
-  font-size: 21px;
+  font-family: var(--sans);
+  font-size: 18px;
   margin: 0 0 2px;
   color: var(--green);
 }
@@ -428,8 +433,8 @@ a{ color: inherit; }
   gap: clamp(22px, 4vw, 48px);
 }
 .footer-inner h4{
-  font-family: var(--serif);
-  font-size: 19px;
+  font-family: var(--sans);
+  font-size: 17px;
   margin: 0 0 10px;
   color: var(--green);
 }
@@ -481,10 +486,10 @@ a{ color: inherit; }
 }
 .auth-box .kicker{ margin-bottom: 14px; }
 .auth-box h1{
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(30px, 5vw, 40px);
-  line-height: 1.2;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(26px, 4vw, 33px);
+  line-height: 1.3;
   margin: 0 0 6px;
   color: var(--green);
 }

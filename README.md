@@ -22,5 +22,5 @@ then open http://localhost:8000
 
 HTML5 and CSS3 only. No framework, no build step, no JavaScript.
 Relative links everywhere, so it works straight from the repository root on GitHub Pages.
-Fonts (Aref Ruqaa, IBM Plex Sans Arabic) are self-hosted in `assets/fonts/` and licensed under the SIL Open Font License.
+The font (IBM Plex Sans Arabic) is self-hosted in `assets/fonts/` under the SIL Open Font License.
 Bird photos are from Wikimedia Commons under CC BY / CC BY-SA licenses; the credits line in the footer names the photographers.
