@@ -449,12 +449,8 @@ a{ color: inherit; }
 .footer-inner a{ text-decoration: none; border-bottom: 1px solid var(--rule); }
 .footer-inner a:hover{ border-bottom-color: var(--clay); color: var(--clay); }
 
-.blank-name{
-  display: inline-block;
-  min-width: 190px;
-  border-bottom: 1px solid var(--rule);
-  height: 1.1em;
-  vertical-align: baseline;
+.student-names{
+  color: var(--ink);
 }
 
 .footer-base{
