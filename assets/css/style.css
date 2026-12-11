@@ -1,0 +1,583 @@
+@import url('fonts.css');
+
+/* ============================================================
+   مرقاب — دفتر رصد الطيور في السعودية
+   ورقة كريمية، حبر أخضر غامق، لمسة طينية
+   ============================================================ */
+
+:root{
+  --paper:      #f4ecdd;
+  --paper-soft: #efe6d4;
+  --ink:        #1b2a21;
+  --green:      #2b4736;
+  --clay:       #a1532c;
+  --rule:       rgba(27, 42, 33, .22);
+  --rule-soft:  rgba(27, 42, 33, .12);
+
+  --serif: 'Aref Ruqaa', 'Times New Roman', serif;
+  --sans:  'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+
+  --wide: 1180px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ورق: حبيبات خفيفة جدًا، مش صورة */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+}
+
+img{ max-width: 100%; display: block; }
+
+a{ color: inherit; }
+
+/* ---------- شريط التنقل ---------- */
+
+.site-nav{
+  position: relative;
+  z-index: 3;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 26px var(--pad) 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1;
+  color: var(--green);
+  padding-bottom: 6px;
+}
+
+.brand svg{ width: 30px; height: 30px; flex: none; }
+.brand span{ transform: translateY(3px); }
+
+.nav-links{
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 3vw, 34px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.nav-links a{
+  text-decoration: none;
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s ease, color .25s ease;
+}
+.nav-links a:hover{ border-bottom-color: var(--clay); color: var(--clay); }
+.nav-links a.is-here{
+  border-bottom-color: var(--green);
+  font-weight: 600;
+}
+
+.nav-rule{
+  max-width: var(--wide);
+  margin: 14px auto 0;
+  padding: 0 var(--pad);
+}
+.nav-rule::after{
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ---------- الحافة العامة ---------- */
+
+.page{
+  position: relative;
+  z-index: 1;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ---------- الهيدر / الغلاف ---------- */
+
+.masthead{
+  padding: clamp(38px, 7vw, 86px) 0 clamp(30px, 5vw, 58px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: end;
+}
+
+.kicker{
+  font-size: 12.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule-soft);
+}
+
+.masthead h1{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(66px, 13vw, 152px);
+  line-height: .92;
+  margin: 0 0 6px;
+  letter-spacing: -.01em;
+  color: var(--green);
+}
+
+.masthead .subtitle{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(19px, 2.4vw, 27px);
+  line-height: 1.6;
+  margin: 10px 0 22px;
+  color: var(--ink);
+  max-width: 30ch;
+}
+
+.masthead .lede{
+  font-size: 16px;
+  color: rgba(27,42,33,.82);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.masthead-figure{
+  margin: 0;
+  transform: rotate(-1.4deg);
+}
+.masthead-figure img{
+  width: 100%;
+  height: clamp(300px, 34vw, 420px);
+  object-fit: cover;
+  object-position: 72% 62%;
+  border: 1px solid var(--rule);
+  padding: 8px;
+  background: var(--paper-soft);
+}
+.masthead-figure figcaption{
+  font-size: 12.5px;
+  color: rgba(27,42,33,.7);
+  margin-top: 10px;
+  letter-spacing: .02em;
+}
+
+/* شريط الأرقام تحت الغلاف */
+.stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 0 0 clamp(46px, 8vw, 96px);
+}
+.stats div{
+  padding: 20px 0 22px;
+  text-align: center;
+}
+.stats div + div{ border-right: 1px solid var(--rule-soft); }
+.stats b{
+  display: block;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--green);
+}
+.stats span{
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  color: rgba(27,42,33,.66);
+}
+
+/* ---------- الأقسام ---------- */
+
+.section{
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 40px);
+  padding: clamp(40px, 6vw, 74px) 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.section:first-of-type{ border-top: 0; }
+
+.section-no{
+  font-family: var(--serif);
+  font-size: 46px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--clay);
+  padding-top: 4px;
+  letter-spacing: .04em;
+}
+
+.section-head h2{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--green);
+}
+.section-head p{
+  margin: 0 0 clamp(26px, 4vw, 44px);
+  max-width: 62ch;
+  color: rgba(27,42,33,.8);
+  font-size: 16px;
+}
+
+/* ---------- أنواع مسجّلة ---------- */
+
+.birds{ display: grid; gap: clamp(30px, 4.5vw, 54px); }
+
+.bird{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.bird:nth-child(even){ direction: ltr; }
+.bird:nth-child(even) > *{ direction: rtl; }
+
+.bird figure{ margin: 0; }
+.bird img{
+  width: 100%;
+  height: clamp(210px, 24vw, 300px);
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  padding: 7px;
+  background: var(--paper-soft);
+  filter: saturate(.94);
+}
+.bird:nth-child(2) figure{ transform: rotate(1.1deg); }
+.bird:nth-child(4) figure{ transform: rotate(-.9deg); }
+
+.bird h3{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(23px, 2.6vw, 30px);
+  margin: 0 0 2px;
+  color: var(--green);
+}
+.bird .latin{
+  display: block;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--clay);
+  margin-bottom: 14px;
+  font-family: var(--sans);
+}
+.bird p{
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  color: rgba(27,42,33,.86);
+}
+.bird dl{
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 13px;
+  color: rgba(27,42,33,.72);
+}
+.bird dt{ color: var(--clay); letter-spacing: .06em; }
+.bird dd{ margin: 0 6px 0 0; }
+
+/* ---------- مواسم الهجرة ---------- */
+
+.seasons{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(22px, 4vw, 52px);
+}
+.season{
+  border-top: 2px solid var(--green);
+  padding-top: 16px;
+}
+.season .when{
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--clay);
+  margin: 0 0 4px;
+}
+.season h3{
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.4vw, 27px);
+  margin: 0 0 10px;
+  color: var(--green);
+}
+.season p{ margin: 0 0 10px; font-size: 15.5px; }
+.season ul{
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  color: rgba(27,42,33,.82);
+}
+.season li{
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.season li span:last-child{ color: var(--clay); }
+
+.note{
+  margin: clamp(26px, 4vw, 40px) 0 0;
+  padding: 16px 20px;
+  border-right: 3px solid var(--clay);
+  background: rgba(161, 83, 44, .06);
+  font-size: 14.5px;
+  color: rgba(27,42,33,.86);
+}
+
+/* ---------- محطات الرصد ---------- */
+
+.stations{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 3vw, 34px);
+  counter-reset: station;
+}
+.station{
+  padding: 18px 0 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.station::before{
+  counter-increment: station;
+  content: "٠" counter(station, arabic-indic);
+  position: absolute;
+  top: 14px;
+  left: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--clay);
+  letter-spacing: .06em;
+}
+.station h3{
+  font-family: var(--serif);
+  font-size: 21px;
+  margin: 0 0 2px;
+  color: var(--green);
+}
+.station .region{
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  color: rgba(27,42,33,.62);
+  display: block;
+  margin-bottom: 10px;
+}
+.station p{ margin: 0; font-size: 14.5px; color: rgba(27,42,33,.84); }
+
+/* ---------- الفوتر ---------- */
+
+.site-footer{
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(40px, 6vw, 80px);
+  background: var(--paper-soft);
+}
+.footer-inner{
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 60px) var(--pad) 30px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: clamp(22px, 4vw, 48px);
+}
+.footer-inner h4{
+  font-family: var(--serif);
+  font-size: 19px;
+  margin: 0 0 10px;
+  color: var(--green);
+}
+.footer-inner p,
+.footer-inner li{
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: rgba(27,42,33,.84);
+  list-style: none;
+}
+.footer-inner ul{ margin: 0; padding: 0; }
+.footer-inner a{ text-decoration: none; border-bottom: 1px solid var(--rule); }
+.footer-inner a:hover{ border-bottom-color: var(--clay); color: var(--clay); }
+
+.blank-name{
+  display: inline-block;
+  min-width: 190px;
+  border-bottom: 1px solid var(--rule);
+  height: 1.1em;
+  vertical-align: baseline;
+}
+
+.footer-base{
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 16px var(--pad) 34px;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: rgba(27,42,33,.66);
+}
+
+/* ---------- صفحات الدخول والتسجيل ---------- */
+
+.auth{
+  min-height: calc(100vh - 210px);
+  display: grid;
+  place-items: center;
+  padding: clamp(34px, 7vw, 80px) 0;
+}
+.auth-box{
+  width: min(430px, 100%);
+  border: 1px solid var(--rule);
+  background: rgba(255,255,255,.28);
+  padding: clamp(26px, 5vw, 44px);
+}
+.auth-box .kicker{ margin-bottom: 14px; }
+.auth-box h1{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 40px);
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--green);
+}
+.auth-box .hint{
+  font-size: 14px;
+  color: rgba(27,42,33,.72);
+  margin: 0 0 28px;
+}
+
+.field{ margin-bottom: 20px; }
+.field label{
+  display: block;
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  color: var(--clay);
+  margin-bottom: 6px;
+}
+.field input{
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.field input::placeholder{ color: rgba(27,42,33,.4); }
+.field input:focus{
+  border-color: var(--green);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.field .help{
+  display: block;
+  font-size: 12px;
+  color: rgba(27,42,33,.6);
+  margin-top: 6px;
+}
+
+.btn{
+  display: inline-block;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--paper);
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 0;
+  padding: 13px 18px;
+  cursor: pointer;
+  transition: background .2s ease, transform .15s ease, border-color .2s ease;
+}
+.btn:hover{ background: var(--clay); border-color: var(--clay); }
+.btn:active{ transform: translateY(1px); }
+
+.auth-foot{
+  margin: 22px 0 0;
+  font-size: 14px;
+  color: rgba(27,42,33,.78);
+  text-align: center;
+}
+.auth-foot a{
+  color: var(--clay);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- الموبايل ---------- */
+
+@media (max-width: 900px){
+  .masthead{ grid-template-columns: 1fr; }
+  .masthead-figure{ max-width: 340px; transform: rotate(-1deg); }
+  .masthead-figure img{ height: clamp(240px, 58vw, 340px); }
+  .section{ grid-template-columns: 1fr; }
+  .section-no{ font-size: 32px; padding-top: 0; }
+  .bird{ grid-template-columns: 1fr; }
+  .bird:nth-child(even){ direction: rtl; }
+  .seasons{ grid-template-columns: 1fr; }
+  .stations{ grid-template-columns: 1fr; }
+  .footer-inner{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px){
+  body{ font-size: 16px; }
+  .site-nav{ flex-wrap: wrap; gap: 10px; padding-top: 20px; }
+  .nav-links{ gap: 16px; font-size: 14px; }
+  .stats b{ font-size: 26px; }
+  .stats span{ font-size: 11px; letter-spacing: .04em; }
+  .stats div{ padding: 14px 0 16px; }
+}
